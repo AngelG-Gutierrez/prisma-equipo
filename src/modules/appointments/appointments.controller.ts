@@ -221,6 +221,23 @@ export class AppointmentsController {
   }
 
   // =========================================================
+  // 6b. OBTENER ÚNICAMENTE LA PRÓXIMA CITA ACTIVA DEL PACIENTE
+  // =========================================================
+
+  @ApiOperation({
+    summary: 'Obtener la próxima cita activa y vigente del paciente autenticado',
+  })
+  @ApiOkResponse({
+    type: Appointment,
+    description: 'Retorna la próxima cita activa o null si no hay citas próximas.',
+  })
+  @Get('next')
+  @Roles('Paciente')
+  async findNext(@Req() req): Promise<Appointment | null> {
+    return this.appointmentsService.findNextByPatient(req.user.userId);
+  }
+
+  // =========================================================
   // 7. EJECUTAR MANUALMENTE RECORDATORIOS DE CITAS
   // =========================================================
 
