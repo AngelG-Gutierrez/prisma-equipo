@@ -1,4 +1,15 @@
-import { Controller, Get, Post, Body, Param, UseGuards, Req, UnauthorizedException, Patch, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  UseGuards,
+  Req,
+  UnauthorizedException,
+  Patch,
+  Delete,
+} from '@nestjs/common';
 import { MedicalRecordService } from './medical-record.service';
 import { CreateMedicalRecordDto } from './dto/create-medical-record.dto';
 import { UpdateMedicalRecordDto } from './dto/update-medical-record.dto';
@@ -8,25 +19,44 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 export class MedicalRecordsController {
   constructor(private readonly medicalRecordsService: MedicalRecordService) {}
 
+  // Consultar el expediente clínico del paciente autenticado
+  @Get('me')
+  @UseGuards(JwtAuthGuard)
+  async getMyMedicalRecord(@Req() req: any) {
+    const user = req.user;
+
+    if (user.role !== 'Paciente') {
+      throw new UnauthorizedException(
+        'Solo los pacientes pueden consultar su propio expediente clínico.',
+      );
+    }
+
+    return this.medicalRecordsService.findByPatientId(user.userId);
+  }
+
   // Buscar paciente por ID para autocompletar el formulario en el frontend
   @Get('patient/:id')
   @UseGuards(JwtAuthGuard)
   async getPatientForRecord(@Param('id') id: string, @Req() req: any) {
     const user = req.user;
     if (user.role !== 'Administrador') {
-      throw new UnauthorizedException('Solo los administradores pueden consultar pacientes para expedientes.');
+      throw new UnauthorizedException(
+        'Solo los administradores pueden consultar pacientes para expedientes.',
+      );
     }
     return this.medicalRecordsService.findPatientById(id);
   }
 
   // TICKET 1: Crear expediente
   @Post()
-  @UseGuards(JwtAuthGuard) 
+  @UseGuards(JwtAuthGuard)
   async create(@Body() createDto: CreateMedicalRecordDto, @Req() req: any) {
-    const user = req.user; 
+    const user = req.user;
 
     if (user.role !== 'Administrador') {
-      throw new UnauthorizedException('Solo los administradores pueden crear expedientes clínicos.');
+      throw new UnauthorizedException(
+        'Solo los administradores pueden crear expedientes clínicos.',
+      );
     }
 
     return this.medicalRecordsService.create(createDto);
@@ -39,7 +69,7 @@ export class MedicalRecordsController {
 
     if (user.role !== 'Administrador') {
       throw new UnauthorizedException(
-        'Solo los administradores pueden consultar lo   ... esta bien?s expedientes clínicos.',
+        'Solo los administradores pueden consultar los expedientes clínicos.',
       );
     }
 
@@ -59,7 +89,7 @@ export class MedicalRecordsController {
     }
 
     return this.medicalRecordsService.findOne(id);
-  }  
+  }
 
   // Actualizar un expediente clínico
   @Patch(':id')
@@ -94,5 +124,4 @@ export class MedicalRecordsController {
 
     return this.medicalRecordsService.remove(id);
   }
-  
 }
