@@ -12,12 +12,12 @@ export class MedicalRecordService {
     const patient = await this.prismaService.user.findUnique({
       where: { id },
       include: {
-      medicalRecord: {
-        select: {
-          id: true,
+        medicalRecord: {
+          select: {
+            id: true,
+          },
         },
       },
-    },
     });
 
     if (!patient) {
@@ -31,10 +31,8 @@ export class MedicalRecordService {
 
     const hasNotHadBirthday =
       today.getMonth() < birthDate.getMonth() ||
-      (
-        today.getMonth() === birthDate.getMonth() &&
-        today.getDate() < birthDate.getDate()
-      );
+      (today.getMonth() === birthDate.getMonth() &&
+        today.getDate() < birthDate.getDate());
 
     if (hasNotHadBirthday) {
       age--;
@@ -49,7 +47,7 @@ export class MedicalRecordService {
     };
   }
 
-  // Obtener todos los expedientes clínicos  
+  // Obtener todos los expedientes clínicos
   async findAll() {
     return this.prismaService.medicalRecord.findMany({
       include: {
@@ -64,6 +62,24 @@ export class MedicalRecordService {
       },
       orderBy: {
         createdAt: 'desc',
+      },
+    });
+  }
+
+  // Obtener el expediente clínico del paciente autenticado
+  async findByPatientId(patientId: string) {
+    return this.prismaService.medicalRecord.findUnique({
+      where: {
+        patientId,
+      },
+      select: {
+        id: true,
+        patientId: true,
+        diagnosis: true,
+        history: true,
+        evolution: true,
+        createdAt: true,
+        updatedAt: true,
       },
     });
   }
@@ -118,7 +134,7 @@ export class MedicalRecordService {
       },
     });
   }
-  
+
   // Actualizar un expediente clínico
   async update(id: string, updateDto: UpdateMedicalRecordDto) {
     const existingRecord = await this.prismaService.medicalRecord.findUnique({

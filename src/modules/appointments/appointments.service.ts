@@ -168,6 +168,28 @@ export class AppointmentsService {
     });
   }
 
+  /**
+   * Obtiene únicamente la próxima cita activa y vigente más cercana del paciente.
+   *
+   * @param {string} patientId - El identificador del paciente.
+   * @returns {Promise<Appointment | null>} La próxima cita activa o null si no existe.
+   */
+  async findNextByPatient(patientId: string): Promise<Appointment | null> {
+    const now = new Date();
+    return this.prismaService.appointment.findFirst({
+      where: {
+        status: 'activa',
+        date: {
+          gte: now,
+        },
+        patients: {
+          some: { patientId },
+        },
+      },
+      orderBy: { date: 'asc' },
+    });
+  }
+
   async assignDoctor(appointmentId: string, doctorId: string) {
     const appointment = await this.prismaService.appointment.findUnique({
       where: { id: appointmentId },
