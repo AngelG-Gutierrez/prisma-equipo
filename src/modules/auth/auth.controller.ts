@@ -32,10 +32,10 @@ export class AuthController {
     schema: {
       type: 'object',
       properties: {
-        username: { type: 'string', example: 'angelgtz99' },
+        email: { type: 'string', example: 'angelgtz99' },
         password: { type: 'string', example: 'MiPasswordSeguro123' },
       },
-      required: ['username', 'password'],
+      required: ['email', 'password'],
     },
   })
   @ApiOkResponse({ description: 'Inicio de sesión exitoso. Retorna el token de acceso.' })

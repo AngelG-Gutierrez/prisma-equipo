@@ -9,6 +9,7 @@ import { PrescriptionsModule } from './modules/prescriptions/prescriptions.modul
 import { MedicalRecordModule } from './modules/medical-record/medical-record.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { ScheduleModule } from '@nestjs/schedule';
+import { ExercisesModule } from './modules/exercises/exercises.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { ScheduleModule } from '@nestjs/schedule';
     AppointmentsModule,
     MedicalRecordModule,
     NotificationsModule,
+    ExercisesModule
   ],
   controllers: [AppController],
   providers: [
