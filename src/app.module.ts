@@ -10,6 +10,7 @@ import { MedicalRecordModule } from './modules/medical-record/medical-record.mod
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ExercisesModule } from './modules/exercises/exercises.module';
+import { ClinicServicesModule } from './modules/clinic-services/clinic-services.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { ExercisesModule } from './modules/exercises/exercises.module';
     }),
     AuthModule,
     PrescriptionsModule,
+    ClinicServicesModule,
     AppointmentsModule,
     MedicalRecordModule,
     NotificationsModule,
