@@ -129,3 +129,14 @@ model Notification {
 
   @@index([userId, createdAt])
 }
+
+model ClinicService {
+  id          String   @id @default(cuid())
+  title       String   @unique
+  description String   @db.Text
+  price       Decimal  @db.Decimal(10, 2)
+  active      Boolean  @default(true)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
