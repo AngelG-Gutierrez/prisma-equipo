@@ -93,8 +93,10 @@ model Prescription {
   frequency    String // Frecuencia / repeticiones
   mediaUrl     String? // Multimedia (integración de API externa)
 
-  duration     String?  // Duración estimada
-  equipment    String? // Material o equipo necesario
+  duration    String? // Duración estimada
+  equipment   String? // Material o equipo necesario
+  completed   Boolean   @default(false) // Indica si el paciente completó el ejercicio
+  completedAt DateTime? // Fecha/hora en que se completó
 
   createdAt DateTime @default(now())
 }

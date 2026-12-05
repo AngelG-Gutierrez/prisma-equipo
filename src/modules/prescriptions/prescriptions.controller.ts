@@ -88,4 +88,11 @@ export class PrescriptionsController {
   async countAll() {
     return this.prescriptionsService.countAll();
   }
+
+  // Marcar una prescripción como completada
+  @Roles('Paciente', 'Administrador')
+  @Patch(':id/complete')
+  async markAsCompleted(@Param('id') id: string, @Req() req) {
+    return this.prescriptionsService.markAsCompleted(id, req.user);
+  }
 }

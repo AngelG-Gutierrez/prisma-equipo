@@ -261,4 +261,35 @@ export class PrescriptionsService {
   async countAll() {
     return this.prismaService.prescription.count();
   }
+
+  // Marcar una prescripción como completada
+  async markAsCompleted(
+    id: string,
+    user: { userId: string; role: string },
+  ) {
+    const prescription = await this.prismaService.prescription.findUnique({
+      where: { id },
+    });
+
+    if (!prescription) {
+      throw new NotFoundException('No se encontró la prescripción solicitada.');
+    }
+
+    if (
+      user.role === 'Paciente' &&
+      prescription.patientId !== user.userId
+    ) {
+      throw new ForbiddenException(
+        'No tienes permiso para modificar esta prescripción.',
+      );
+    }
+
+    return this.prismaService.prescription.update({
+      where: { id },
+      data: {
+        completed: true,
+        completedAt: prescription.completedAt ?? new Date(),
+      },
+    });
+  }
 }
